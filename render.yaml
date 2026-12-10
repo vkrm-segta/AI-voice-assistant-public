@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ai-voice-assistant-api
+    env: node
+    plan: free
+    buildCommand: pnpm install && pnpm --filter api build
+    startCommand: pnpm --filter api start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: LOG_LEVEL
+        value: info
+      - key: EMBEDDING_PROVIDER
+        value: openai
+      - key: EMBEDDING_MODEL
+        value: text-embedding-3-small

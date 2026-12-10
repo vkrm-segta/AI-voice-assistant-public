@@ -1,0 +1,24 @@
+{
+  "name": "keymouse-ai-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel --recursive dev",
+    "build": "pnpm --recursive build",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "ingest:website": "pnpm --filter api ingest:website",
+    "ingest:projects": "pnpm --filter api ingest:projects",
+    "ingest:all": "pnpm --filter api ingest:all",
+    "eval:ai": "pnpm --filter api eval:ai",
+    "google:token": "node scripts/get-google-token.mjs",
+    "test": "pnpm --recursive test"
+  },
+  "devDependencies": {
+    "next": "14.2.3",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@neon/config": "^1.0.5",
+    "@neon/env": "^1.1.5"
+  }
+}
